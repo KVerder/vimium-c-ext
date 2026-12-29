@@ -1,3 +1,4 @@
+import "../reader/router.mjs"
 import "./define.js"
 //#region main
 import "./store.js"

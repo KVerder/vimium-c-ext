@@ -120,7 +120,9 @@ Build.MV3 && browser_.runtime.onConnect.addListener((port): void => {
 (OnEdge || OnFirefox && Build.MayAndroidOnFirefox) && !browser_.commands ||
 (browser_.commands.onCommand as chrome.events.Event<
       (command: StandardShortcutNames | kShortcutAliases & string, exArg: FakeArg) => void
-    >).addListener(executeShortcutEntry);
+    >).addListener((name) => {
+      if (String(name) !== "toggleDark") { executeShortcutEntry(name) }
+    });
 
 OnEdge || void settings_.ready_.then((): void => {
   settings_.postUpdate_("extAllowList")

@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PDF · Vimium C Ext</title>
+<link rel="stylesheet" href="pdf/web/pdf_viewer.css">
+<style>
+body { margin:0; background:#34363b; color:white; font:14px system-ui }
+header { display:flex; align-items:center; gap:14px; padding:0 16px; height:46px }
+button,a { color:inherit; background:#484c53; padding:5px 10px; border:0; border-radius:5px; cursor:pointer }
+output { margin-right:auto }
+main { position:absolute; inset:46px 0 0; overflow:auto }
+.night .pdfViewer { filter:invert(1) hue-rotate(180deg) }
+</style>
+<header><output>Loading…</output><button id="minus">−</button><button id="plus">+</button>
+<button id="dark">Dark mode</button><a id="original">Native viewer</a></header>
+<main tabindex="0"><div class="pdfViewer"></div></main>
+<script type="module" src="viewer.mjs"></script>
