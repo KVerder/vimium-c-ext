@@ -1,7 +1,7 @@
 import * as pdf from "./pdf/build/pdf.mjs"
 pdf.GlobalWorkerOptions.workerSrc = new URL("./pdf/build/pdf.worker.mjs", location).href
 const {PDFViewer, EventBus, PDFLinkService} = await import("./pdf/web/pdf_viewer.mjs")
-const container = document.querySelector("main")
+const container = document.querySelector("#scroll")
 const status = document.querySelector("output")
 const eventBus = new EventBus()
 const linkService = new PDFLinkService({eventBus, externalLinkTarget: 2})
@@ -9,7 +9,7 @@ const viewer = new PDFViewer({container, eventBus, linkService})
 linkService.setViewer(viewer)
 const toggle = () => document.body.classList.toggle("night")
 document.querySelector("#dark").onclick = toggle
-chrome.runtime.onMessage.addListener(msg => { if (msg === "toggleDark") toggle() })
+chrome.runtime.onMessage.addListener(msg => { if (msg === "userToggleDark") toggle() })
 const zoom = factor => viewer.currentScale = Math.max(.25, Math.min(5, viewer.currentScale * factor))
 document.querySelector("#plus").onclick = () => zoom(1.2)
 document.querySelector("#minus").onclick = () => zoom(1/1.2)

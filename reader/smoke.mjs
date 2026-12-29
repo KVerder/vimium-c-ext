@@ -17,28 +17,37 @@ let data
 try {
  const p=ctx.pages()[0]
  p.on("pageerror",e=>console.log(e.message))
- p.on("console",m=>{if(m.type()==="error") console.log(m.text().slice(0,200))})
+ p.on("console",m=>{if(m.type()==="error") console.log(m.text().slice(0,180))})
  await p.setContent("<h1>First</h1><h1 style='break-before:page'>Second</h1>")
  data=await p.pdf()
  writeFileSync(join(temp,"sample.pdf"),data)
  await new Promise(r=>server.listen(0,"127.0.0.1",r))
  const url="http://127.0.0.1:"+server.address().port
  await p.goto(url)
- await p.waitForTimeout(900)
+ await p.waitForTimeout(3000)
  console.log(ctx.serviceWorkers().map(w=>w.url()))
  await p.keyboard.press("j")
  await p.waitForTimeout(400)
- console.log("web scroll",await p.evaluate(()=>scrollY))
+ await p.waitForFunction(()=>scrollY>0)
+ await p.keyboard.press("Control+Shift+c")
+ await p.waitForTimeout(700)
+ await p.waitForFunction(()=>getComputedStyle(document.documentElement).filter.includes("invert"))
  const worker=ctx.serviceWorkers()[0]
- if(worker) console.log(await worker.evaluate(async()=> (await chrome.commands.getAll()).find(x=>x.name==="toggleDark")))
+ if(worker) console.log(await worker.evaluate(async()=> (await chrome.commands.getAll()).find(x=>x.name==="userToggleDark")))
  for(const link of [url+"/paper",pathToFileURL(join(temp,"sample.pdf")).href]){
  await p.goto(link).catch(()=>{})
- await p.waitForTimeout(1600)
+ await p.waitForURL(/reader\/index/,{timeout:30000}); await p.waitForSelector("canvas",{timeout:30000})
  console.log(p.url(),await p.locator("body").innerText({timeout:3000}))
  if(!p.url().includes("reader/index")) continue
  await p.keyboard.press("G")
  await p.keyboard.press("Control+Shift+c")
- await p.waitForTimeout(350)
- console.log(await p.evaluate(()=>[document.querySelector("main").scrollTop,document.body.className,document.querySelectorAll("canvas").length]))
+ await p.waitForTimeout(900)
+ await p.waitForFunction(()=>document.querySelector("#scroll").scrollTop>0 && document.body.classList.contains("night"))
+ await p.keyboard.press("g")
+ await p.keyboard.press("g")
+ await p.keyboard.press("Control+Shift+c")
+ await p.waitForFunction(()=>document.querySelector("#scroll").scrollTop<20 && !document.body.classList.contains("night"))
+ console.log("PDF navigation and dark mode passed")
  }
 } finally {server.close();await ctx.close()}
+

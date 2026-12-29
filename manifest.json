@@ -13,7 +13,7 @@
     "type": "module"
   },
   "commands": {
-    "toggleDark": { "description": "Toggle dark mode", "suggested_key": { "default": "Ctrl+Shift+C" } },
+    "userToggleDark": { "description": "Toggle dark mode", "suggested_key": { "default": "Ctrl+Shift+C" } },
     "createTab": { "description": "__MSG_createTab_s__" },
     "goBack": { "description": "__MSG_goBack_s__" },
     "goForward": { "description": "__MSG_goForward_s__" },
@@ -27,6 +27,7 @@
   "content_scripts": [ {
     "all_frames": true,
     "js": [
+      "reader/fallback.mjs",
       "lib/env.js",
       "lib/utils.js",
       "lib/keyboard_utils.js",

@@ -1,3 +1,33 @@
+# Vimium C Ext
+
+An independent Chromium fork of [Vimium C](https://github.com/gdh1995/vimium-c). The original project documentation follows below. These instructions apply to the fork.
+
+## Build and install
+
+Use Node 24 from the repository root.
+
+```sh
+npm ci --legacy-peer-deps --omit=optional --no-audit
+npm ci --prefix reader --ignore-scripts
+npm run tsc
+node reader/build.mjs
+```
+
+Disable the original Vimium C to avoid duplicate key handlers. In Brave or Chrome, open Extensions, enable Developer mode, choose **Load unpacked** and select **dist**. Enable **Allow access to file URLs** in extension details for local PDFs. Keep the browser configured to open PDFs in tabs. Reload existing pages.
+
+## Reading
+
+- **Ctrl+Shift+C** toggles colour inversion for the current document. Check Extensions → Keyboard shortcuts if the browser opens its inspector or the shortcut is unassigned. The reader also has a Dark mode button. Inversion affects figures and already dark pages.
+- **h j k l** scroll left, down, up and right. **d u** move half a screen. Prefix a motion with a count.
+- **gg** goes to the start, **G** to the end, **12G** or **12gg** to page 12. **+ / −** zoom.
+- PDFs use a separate set of fixed bindings. Website mappings remain under Vimium C options.
+
+Top-level PDFs open in the bundled Mozilla PDF.js reader. It fetches the document again and includes its address in the reader URL. Avoid sharing reader URLs containing private links. One-use URLs, POST responses, embedded documents and blob URLs may require the native viewer. Choose **Native viewer** to bypass the reader for that navigation.
+
+Run `node reader/smoke.mjs` after building for a disposable Brave test. Set BRAVE to the browser executable outside the default Windows installation.
+
+---
+
 <a name="readme"></a><h2 align="center">
   <img src="icons/icon128.png" width="32" height="32" alt="" />
   <span style="color: #2f508e;">Vim</span>ium <span style="color: #a55e18;">C</span> - All by Keyboard

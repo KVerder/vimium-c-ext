@@ -121,7 +121,7 @@ Build.MV3 && browser_.runtime.onConnect.addListener((port): void => {
 (browser_.commands.onCommand as chrome.events.Event<
       (command: StandardShortcutNames | kShortcutAliases & string, exArg: FakeArg) => void
     >).addListener((name) => {
-      if (String(name) !== "toggleDark") { executeShortcutEntry(name) }
+      if (String(name) !== "userToggleDark") { executeShortcutEntry(name) }
     });
 
 OnEdge || void settings_.ready_.then((): void => {
